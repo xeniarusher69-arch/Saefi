@@ -1,0 +1,898 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Surat Untukmu 💌</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    min-height:100vh;
+    overflow:hidden;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    background:
+    radial-gradient(circle at center,#4a102f,#180817 60%,#050207);
+
+    font-family:Georgia,serif;
+}
+
+
+/* =========================
+   LOVE TERBANG
+========================= */
+
+.love{
+    position:absolute;
+    bottom:-50px;
+
+    font-size:25px;
+
+    pointer-events:none;
+
+    animation:fly linear forwards;
+
+    z-index:1;
+}
+
+@keyframes fly{
+
+    0%{
+        transform:
+        translateY(0)
+        translateX(0)
+        rotate(0deg)
+        scale(.4);
+
+        opacity:0;
+    }
+
+    15%{
+        opacity:1;
+    }
+
+    50%{
+        transform:
+        translateY(-55vh)
+        translateX(30px)
+        rotate(180deg)
+        scale(1);
+    }
+
+    100%{
+        transform:
+        translateY(-120vh)
+        translateX(-40px)
+        rotate(360deg)
+        scale(1.4);
+
+        opacity:0;
+    }
+}
+
+
+/* =========================
+   CONTAINER
+========================= */
+
+.container{
+    position:relative;
+
+    width:340px;
+    height:520px;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+
+    perspective:1000px;
+
+    z-index:5;
+}
+
+
+/* =========================
+   AMPLOP
+========================= */
+
+.envelope{
+    position:absolute;
+
+    width:300px;
+    height:200px;
+
+    background:#e7a0b7;
+
+    border-radius:8px;
+
+    cursor:pointer;
+
+    box-shadow:
+    0 20px 50px rgba(0,0,0,.7),
+    0 0 30px rgba(255,70,140,.25);
+
+    transition:
+    transform .8s,
+    opacity .8s;
+
+    z-index:15;
+}
+
+
+.envelope::before{
+
+    content:"";
+
+    position:absolute;
+
+    bottom:0;
+    left:0;
+
+    border-left:150px solid transparent;
+    border-right:150px solid transparent;
+    border-bottom:105px solid #d587a0;
+
+}
+
+
+.flap{
+
+    position:absolute;
+
+    top:0;
+    left:0;
+
+    width:0;
+    height:0;
+
+    border-left:150px solid transparent;
+    border-right:150px solid transparent;
+    border-top:110px solid #f4b8ca;
+
+    transform-origin:top;
+
+    transition:transform .8s;
+
+    z-index:4;
+}
+
+
+.front-text{
+
+    position:absolute;
+
+    width:100%;
+
+    top:120px;
+
+    text-align:center;
+
+    color:white;
+
+    font-size:25px;
+
+    font-weight:bold;
+
+    text-shadow:
+    0 2px 5px #9d4b68;
+
+    z-index:6;
+}
+
+
+.front-heart{
+
+    margin-top:5px;
+
+    font-size:30px;
+
+    animation:beat 1s infinite;
+}
+
+@keyframes beat{
+
+    0%,100%{
+        transform:scale(1);
+    }
+
+    50%{
+        transform:scale(1.3);
+    }
+
+}
+
+
+/* =========================
+   SURAT
+========================= */
+
+.letter{
+
+    position:absolute;
+
+    width:290px;
+    height:410px;
+
+    padding:28px 22px;
+
+    overflow-y:auto;
+
+    background:
+    linear-gradient(
+        #fffaf1,
+        #ffe9dc
+    );
+
+    border-radius:6px;
+
+    box-shadow:
+    0 20px 50px rgba(0,0,0,.8);
+
+    color:#542b3b;
+
+    text-align:center;
+
+    transform:
+    translateY(100px)
+    scale(.7);
+
+    opacity:0;
+
+    transition:
+    transform 1s,
+    opacity 1s;
+
+    z-index:2;
+}
+
+
+/* scrollbar */
+
+.letter::-webkit-scrollbar{
+    width:3px;
+}
+
+.letter::-webkit-scrollbar-thumb{
+    background:#d96b91;
+}
+
+
+.letter h1{
+
+    color:#c43d6b;
+
+    font-size:28px;
+
+    margin-bottom:5px;
+
+}
+
+
+.subtitle{
+
+    color:#a95773;
+
+    font-size:14px;
+
+    margin-bottom:10px;
+
+}
+
+
+.big-heart{
+
+    font-size:58px;
+
+    margin:4px;
+
+    animation:
+    beat 1.2s infinite;
+
+}
+
+
+/* =========================
+   KATA-KATA
+========================= */
+
+.letter p{
+
+    font-size:15px;
+
+    line-height:1.65;
+
+    margin:10px 0;
+
+}
+
+
+.quote{
+
+    margin:15px 5px;
+
+    padding:12px;
+
+    border-left:
+    3px solid #d94e7b;
+
+    background:
+    rgba(255,150,180,.12);
+
+    color:#9d365d;
+
+    font-style:italic;
+
+}
+
+
+.signature{
+
+    margin-top:18px;
+
+    color:#b52f60;
+
+    font-size:17px;
+
+    font-style:italic;
+
+}
+
+
+/* =========================
+   BONEKA
+========================= */
+
+.teddy{
+
+    position:absolute;
+
+    right:-65px;
+    bottom:35px;
+
+    width:85px;
+    height:100px;
+
+    z-index:30;
+
+    animation:
+    teddyMove 2s ease-in-out infinite;
+}
+
+
+/* kepala */
+
+.head{
+
+    position:absolute;
+
+    width:70px;
+    height:65px;
+
+    left:7px;
+    top:10px;
+
+    background:#b97845;
+
+    border-radius:50%;
+
+    box-shadow:
+    inset -5px -5px 0 #985d35;
+}
+
+
+/* telinga */
+
+.ear{
+
+    position:absolute;
+
+    width:25px;
+    height:25px;
+
+    background:#b97845;
+
+    border-radius:50%;
+
+    top:4px;
+
+}
+
+.ear.left{
+    left:0;
+}
+
+.ear.right{
+    right:0;
+}
+
+
+/* muka */
+
+.eye{
+
+    position:absolute;
+
+    width:7px;
+    height:9px;
+
+    background:#21130e;
+
+    border-radius:50%;
+
+    top:31px;
+}
+
+.eye.left{
+    left:24px;
+}
+
+.eye.right{
+    right:24px;
+}
+
+
+.nose{
+
+    position:absolute;
+
+    width:12px;
+    height:9px;
+
+    background:#35180f;
+
+    border-radius:50%;
+
+    left:29px;
+    top:40px;
+
+}
+
+
+/* badan */
+
+.body{
+
+    position:absolute;
+
+    width:60px;
+    height:55px;
+
+    left:12px;
+    bottom:0;
+
+    background:#a9693d;
+
+    border-radius:
+    40px 40px 25px 25px;
+
+}
+
+
+/* hati yang dipegang */
+
+.teddy-heart{
+
+    position:absolute;
+
+    left:26px;
+    top:42px;
+
+    font-size:24px;
+
+    z-index:5;
+
+    animation:
+    tinyHeart 1s infinite;
+}
+
+@keyframes tinyHeart{
+
+    0%,100%{
+        transform:scale(1);
+    }
+
+    50%{
+        transform:scale(1.2);
+    }
+
+}
+
+
+@keyframes teddyMove{
+
+    0%,100%{
+        transform:
+        rotate(-5deg)
+        translateY(0);
+    }
+
+    50%{
+        transform:
+        rotate(5deg)
+        translateY(-8px);
+    }
+
+}
+
+
+/* =========================
+   BUKA
+========================= */
+
+.open .flap{
+    transform:rotateX(180deg);
+}
+
+
+.open .envelope{
+
+    transform:
+    translateY(180px)
+    scale(.7);
+
+    opacity:0;
+
+    pointer-events:none;
+}
+
+
+.open .letter{
+
+    transform:
+    translateY(0)
+    scale(1);
+
+    opacity:1;
+
+    z-index:20;
+}
+
+
+.teddy{
+
+    opacity:0;
+
+    transform:scale(.3);
+
+    transition:
+    opacity 1s,
+    transform 1s;
+}
+
+
+.open .teddy{
+
+    opacity:1;
+
+    transform:scale(1);
+}
+
+
+.close{
+
+    position:absolute;
+
+    bottom:-10px;
+    left:50%;
+
+    transform:
+    translateX(-50%);
+
+    border:none;
+
+    padding:8px 18px;
+
+    border-radius:20px;
+
+    background:#d94c78;
+
+    color:white;
+
+    cursor:pointer;
+
+    opacity:0;
+
+    z-index:40;
+
+    transition:.5s;
+}
+
+
+.open .close{
+    opacity:1;
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<div class="container" id="container">
+
+
+    <!-- =====================
+         SURAT
+    ====================== -->
+
+    <div class="letter">
+
+        <h1>Untukmu ❤️</h1>
+
+        <div class="subtitle">
+            Ada sedikit sesuatu yang ingin kusampaikan...
+        </div>
+
+        <div class="big-heart">
+            💗
+        </div>
+
+
+        <p>
+            Aku nggak tahu sejak kapan,
+            tapi entah kenapa setiap kali
+            melihat kamu, dunia terasa
+            sedikit lebih indah.
+        </p>
+
+
+        <p>
+            Kamu mungkin nggak sadar,
+            tapi senyum kecilmu bisa
+            menjadi alasan seseorang
+            tersenyum seharian.
+        </p>
+
+
+        <div class="quote">
+            “Aku tidak menjanjikan dunia
+            yang sempurna, tapi aku ingin
+            menjadi seseorang yang selalu
+            membuatmu merasa berharga.”
+        </div>
+
+
+        <p>
+            Kalau suatu hari kamu merasa
+            lelah, jangan merasa harus
+            menghadapi semuanya sendirian.
+        </p>
+
+
+        <p>
+            Kalau dunia terasa terlalu
+            ramai, semoga kamu menemukan
+            tempat untuk beristirahat.
+        </p>
+
+
+        <p>
+            Dan kalau suatu hari kamu
+            merasa tidak cukup baik,
+            ingatlah bahwa di mata
+            seseorang, kamu tetap
+            sangat berarti.
+        </p>
+
+
+        <div class="quote">
+            “Aku suka caramu menjadi dirimu
+            sendiri. Tidak perlu berubah
+            menjadi siapa-siapa hanya untuk
+            terlihat sempurna.”
+        </div>
+
+
+        <p>
+            Aku tidak tahu apa yang akan
+            terjadi besok, minggu depan,
+            atau bahkan bertahun-tahun
+            nanti.
+        </p>
+
+
+        <p>
+            Tapi untuk hari ini,
+            aku cuma ingin bilang...
+        </p>
+
+
+        <p>
+            <b>
+            Terima kasih sudah hadir.
+            ❤️
+            </b>
+        </p>
+
+
+        <div class="signature">
+
+            Dari seseorang yang selalu
+            mendoakan senyummu 💕
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================
+         AMPLOP
+    ====================== -->
+
+    <div class="envelope" id="envelope">
+
+        <div class="flap"></div>
+
+        <div class="front-text">
+
+            Untukmu
+
+            <div class="front-heart">
+                💌
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================
+         BONEKA
+    ====================== -->
+
+    <div class="teddy">
+
+        <div class="ear left"></div>
+        <div class="ear right"></div>
+
+        <div class="head">
+
+            <div class="eye left"></div>
+            <div class="eye right"></div>
+
+            <div class="nose"></div>
+
+        </div>
+
+        <div class="body"></div>
+
+        <div class="teddy-heart">
+            ❤️
+        </div>
+
+    </div>
+
+
+    <button class="close" id="close">
+        Tutup surat 💕
+    </button>
+
+
+</div>
+
+
+<script>
+
+/* =========================
+   BUKA SURAT
+========================= */
+
+const container =
+document.getElementById("container");
+
+const envelope =
+document.getElementById("envelope");
+
+const close =
+document.getElementById("close");
+
+
+envelope.addEventListener(
+"click",
+function(){
+
+    container.classList.add("open");
+
+});
+
+
+close.addEventListener(
+"click",
+function(){
+
+    container.classList.remove("open");
+
+});
+
+
+/* =========================
+   LOVE TERBANG
+========================= */
+
+const loves = [
+    "❤️",
+    "💕",
+    "💗",
+    "💖",
+    "💘",
+    "💝",
+    "💓",
+    "💞"
+];
+
+
+function createLove(){
+
+    const love =
+    document.createElement("div");
+
+    love.className="love";
+
+    love.innerText =
+    loves[
+        Math.floor(
+            Math.random()*loves.length
+        )
+    ];
+
+
+    love.style.left =
+    Math.random()*100+"vw";
+
+
+    love.style.fontSize =
+    (15 + Math.random()*25)+"px";
+
+
+    love.style.animationDuration =
+    (4 + Math.random()*5)+"s";
+
+
+    document.body.appendChild(love);
+
+
+    setTimeout(
+    function(){
+
+        love.remove();
+
+    },10000);
+
+}
+
+
+/* love terus muncul */
+
+setInterval(
+createLove,
+300
+);
+
+
+/* love awal */
+
+for(let i=0;i<20;i++){
+
+    setTimeout(
+        createLove,
+        i*150
+    );
+
+}
+
+</script>
+
+</body>
+</html>
